@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">YOUR LEARNING SPACE</div><h1>Hi, {{ session.full_name }}!</h1><p class="muted">Welcome to Study Companion. Keep learning and doing your best.</p></div></div>
+<section class="panel"><h2>My subjects</h2><div class="chips">{% for s in subjects %}<span class="chip">{{ s.name }}</span>{% else %}<p>Your administrator has not added subjects yet.</p>{% endfor %}</div></section>
+<div class="grid two">
+<section class="panel"><h2>My syllabus</h2>{% for r in syllabus %}<article class="list-row"><div><strong>{{ r.subject }} · {{ r.chapter }}</strong><p class="preserve">{{ r.topics }}</p></div></article>{% else %}<p>Syllabus will appear here when uploaded by admin.</p>{% endfor %}</section>
+<section class="panel"><h2>Study materials</h2>{% for m in materials %}<article class="list-row"><div><strong>{{ m.title }}</strong><p>{{ m.subject }} · {{ m.description }}</p><a href="{{ url_for('download_material', material_id=m.id) }}">Download {{ m.original_name }}</a></div></article>{% else %}<p>No study materials uploaded yet.</p>{% endfor %}</section>
+<section class="panel"><h2>My attendance</h2>{% set totals = namespace(Present=0, Absent=0, Leave=0) %}{% for a in attendance %}{% if a.status == 'Present' %}{% set totals.Present = a.total %}{% elif a.status == 'Absent' %}{% set totals.Absent = a.total %}{% else %}{% set totals.Leave = a.total %}{% endif %}{% endfor %}<div class="stats compact-stats"><div class="stat"><span>Present</span><strong>{{ totals.Present }}</strong></div><div class="stat"><span>Absent</span><strong>{{ totals.Absent }}</strong></div><div class="stat"><span>Leave</span><strong>{{ totals.Leave }}</strong></div></div></section>
+<section class="panel"><h2>My examination results</h2><div class="table-wrap"><table><thead><tr><th>Exam</th><th>Subject</th><th>Marks</th><th>Maximum</th></tr></thead><tbody>{% for m in marks %}<tr><td>{{ m.title }}</td><td>{{ m.subject }}</td><td>{{ m.marks_obtained }}</td><td>{{ m.max_marks }}</td></tr>{% else %}<tr><td colspan="4">Your marks will appear here after the administrator enters them.</td></tr>{% endfor %}</tbody></table></div></section>
+</div>
+{% endblock %}

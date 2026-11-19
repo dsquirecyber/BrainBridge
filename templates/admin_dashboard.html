@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">ADMINISTRATION</div><h1>Welcome, {{ session.full_name }}</h1><p class="muted">Manage students, learning content and academic records.</p></div></div>
+<div class="stats">
+  <div class="stat"><span>Active students</span><strong>{{ counts.students }}</strong></div>
+  <div class="stat"><span>Subjects</span><strong>{{ counts.subjects }}</strong></div>
+  <div class="stat"><span>Study materials</span><strong>{{ counts.materials }}</strong></div>
+  <div class="stat"><span>Examinations</span><strong>{{ counts.exams }}</strong></div>
+</div>
+<div class="grid two">
+  <section class="panel"><h2>Student management</h2><p>Create student accounts and manage access.</p><a class="button" href="{{ url_for('students') }}">Manage students</a></section>
+  <section class="panel"><h2>Learning content</h2><p>Add subjects, syllabus chapters and learning resources.</p><div class="actions"><a href="{{ url_for('manage_subjects') }}">Subjects</a><a href="{{ url_for('manage_syllabus') }}">Syllabus</a><a href="{{ url_for('manage_materials') }}">Materials</a></div></section>
+  <section class="panel"><h2>Attendance</h2><p>Record daily attendance for active students.</p><a class="button" href="{{ url_for('manage_attendance') }}">Take attendance</a></section>
+  <section class="panel"><h2>Examinations and marks</h2><p>Create exams and enter marks for each student.</p><a class="button" href="{{ url_for('manage_exams') }}">Manage exams</a></section>
+</div>
+{% endblock %}

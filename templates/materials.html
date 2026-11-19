@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Study Materials{% endblock %}
+{% block content %}
+<h1>Study materials</h1>
+<section class="panel narrow"><h2>Upload a resource</h2><p class="muted">Allowed: PDF, DOC, DOCX, PPT, PPTX, TXT, PNG, JPG. Maximum 20 MB.</p>
+<form method="post" enctype="multipart/form-data">
+<label>Subject</label><select name="subject_id" required>{% for s in subjects %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select>
+<label>Material title</label><input name="title" required>
+<label>Description</label><textarea name="description" rows="3"></textarea>
+<label>Choose file</label><input type="file" name="file" required>
+<button class="button">Upload material</button></form></section>
+<section class="panel"><h2>Uploaded materials</h2><div class="table-wrap"><table><thead><tr><th>Title</th><th>Subject</th><th>File</th></tr></thead><tbody>{% for m in materials %}<tr><td>{{ m.title }}</td><td>{{ m.subject }}</td><td><a href="{{ url_for('download_material', material_id=m.id) }}">{{ m.original_name }}</a></td></tr>{% else %}<tr><td colspan="3">No materials uploaded.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

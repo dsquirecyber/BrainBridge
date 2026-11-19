@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Subjects{% endblock %}
+{% block content %}
+<h1>Manage subjects</h1>
+<section class="panel narrow">
+<form method="post"><label>Subject name</label><input name="name" placeholder="e.g. Mathematics" required><label>Description</label><input name="description" placeholder="Optional description"><button class="button">Add subject</button></form>
+</section>
+<section class="panel"><h2>Available subjects</h2><ul class="clean-list">{% for s in subjects %}<li><strong>{{ s.name }}</strong><span>{{ s.description }}</span></li>{% else %}<li>No subjects yet.</li>{% endfor %}</ul></section>
+{% endblock %}

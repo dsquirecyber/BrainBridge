@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Login · Study Companion{% endblock %}
+{% block content %}
+<section class="login-card">
+  <div class="eyebrow">CLASS 9 LEARNING PORTAL</div>
+  <h1>Welcome to Study Companion</h1>
+  <p class="muted">Sign in with the username and password provided by your administrator.</p>
+  <form method="post" action="{{ url_for('login') }}">
+    <label>Username</label>
+    <input name="username" autocomplete="username" required autofocus>
+    <label>Password</label>
+    <input type="password" name="password" autocomplete="current-password" required>
+    <button class="button full" type="submit">Login</button>
+  </form>
+</section>
+{% endblock %}

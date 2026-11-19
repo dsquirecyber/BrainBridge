@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Enter Marks{% endblock %}
+{% block content %}
+<h1>Enter marks</h1>
+<section class="panel"><h2>{{ exam.title }} · {{ exam.subject }}</h2><p class="muted">Maximum marks: {{ exam.max_marks }}. Leave a field blank if the student did not sit this exam.</p>
+{% if students %}<form method="post"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Roll No.</th><th>Marks</th></tr></thead><tbody>{% for s in students %}<tr><td>{{ s.full_name }}</td><td>{{ s.roll_no }}</td><td><input class="compact" type="number" name="marks_{{ s.id }}" min="0" max="{{ exam.max_marks }}" step="0.5" value="{{ existing.get(s.id, '') }}"></td></tr>{% endfor %}</tbody></table></div><button class="button">Save marks</button></form>{% else %}<p>Add students first.</p>{% endif %}</section>
+{% endblock %}

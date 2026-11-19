@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Syllabus{% endblock %}
+{% block content %}
+<h1>Manage syllabus</h1>
+<section class="panel narrow"><form method="post">
+<label>Subject</label><select name="subject_id" required>{% for s in subjects %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select>
+<label>Chapter / unit</label><input name="chapter" required placeholder="Chapter 1 - Matter in Our Surroundings">
+<label>Topics / learning outcomes</label><textarea name="topics" rows="4" placeholder="Enter topics, one per line"></textarea>
+<button class="button">Add syllabus chapter</button></form></section>
+<section class="panel"><h2>Current syllabus</h2>{% for r in rows %}<article class="list-row"><div><strong>{{ r.subject }} · {{ r.chapter }}</strong><p class="preserve">{{ r.topics }}</p></div></article>{% else %}<p>No chapters added yet.</p>{% endfor %}</section>
+{% endblock %}
